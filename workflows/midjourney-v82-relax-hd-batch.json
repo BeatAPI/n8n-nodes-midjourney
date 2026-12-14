@@ -1,0 +1,32 @@
+{
+  "name": "BeatAPI Midjourney V8.2 — Relax HD Batch ($0.055/call)",
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "parameters": {}
+    },
+    {
+      "id": "submit",
+      "name": "Generate Relax HD",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/images/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"mj-v8.2\",\"action\":\"generate\",\"prompt\":\"Studio ceramic bottle on limestone, warm morning shadows --s 120\",\"aspect_ratio\":\"3:4\",\"speed\":\"relax\",\"quality\":\"hd\"}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Generate Relax HD", "type": "main", "index": 0 }]] }
+  }
+}

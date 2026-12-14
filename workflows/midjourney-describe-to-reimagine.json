@@ -1,0 +1,32 @@
+{
+  "name": "BeatAPI Midjourney — Describe Reference Image ($0.02)",
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "parameters": {}
+    },
+    {
+      "id": "describe",
+      "name": "Describe Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/images/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"mj-v8.2\",\"action\":\"describe\",\"images\":[\"https://example.com/reference.jpg\"]}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Describe Image", "type": "main", "index": 0 }]] }
+  }
+}

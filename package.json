@@ -1,0 +1,48 @@
+{
+  "name": "n8n-nodes-midjourney",
+  "version": "1.0.0",
+  "description": "n8n community node & workflows for Midjourney V9 and V8.2 API via BeatAPI — generate, vary, upscale, blend, retexture, edit, and describe without Discord.",
+  "license": "MIT",
+  "author": "BeatAPI",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "midjourney",
+    "midjourney-api",
+    "midjourney-v9",
+    "ai-image-generation",
+    "beatapi"
+  ],
+  "files": [
+    "dist",
+    "workflows",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Midjourney/Midjourney.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "~5.8.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-midjourney.git"
+  },
+  "homepage": "https://beatapi.io/midjourney-api"
+}

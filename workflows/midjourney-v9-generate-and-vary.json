@@ -1,0 +1,55 @@
+{
+  "name": "BeatAPI Midjourney V9 — Generate, Wait & Variation",
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "parameters": {}
+    },
+    {
+      "id": "submit",
+      "name": "Submit Midjourney V9 Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/images/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"mj-v9\",\"action\":\"generate\",\"prompt\":\"Editorial architectural photo of a sunlit concrete courtyard --s 150\",\"aspect_ratio\":\"16:9\",\"quality\":\"hd\"}"
+      }
+    },
+    {
+      "id": "wait",
+      "name": "Wait 15s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [680, 300],
+      "parameters": { "amount": 15, "unit": "seconds" }
+    },
+    {
+      "id": "poll",
+      "name": "Poll Task Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.beatapi.io/v1/tasks/{{ $json.data.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Submit Midjourney V9 Task", "type": "main", "index": 0 }]] },
+    "Submit Midjourney V9 Task": { "main": [[{ "node": "Wait 15s", "type": "main", "index": 0 }]] },
+    "Wait 15s": { "main": [[{ "node": "Poll Task Status", "type": "main", "index": 0 }]] }
+  }
+}
