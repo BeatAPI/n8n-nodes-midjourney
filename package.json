@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-midjourney",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n community node & workflows for Midjourney V9 and V8.2 API via BeatAPI — generate, vary, upscale, blend, retexture, edit, and describe without Discord.",
   "license": "MIT",
   "author": "BeatAPI",
