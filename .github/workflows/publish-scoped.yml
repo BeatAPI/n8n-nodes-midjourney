@@ -1,0 +1,37 @@
+name: Publish scoped n8n package
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha256:
+        description: SHA-256 of the reviewed scoped tarball
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  scoped:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.3
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@10.9.8 --ignore-scripts
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: node pack-scoped.mjs
+      - name: Match the reviewed package
+        env:
+          APPROVED: ${{ inputs.approved_sha256 }}
+        run: |
+          [[ "$APPROVED" =~ ^[0-9a-f]{64}$ ]]
+          echo "$APPROVED  beatapi-n8n-nodes-midjourney-1.0.2.tgz" | sha256sum --check -
+      - name: Publish only the scoped tarball with provenance
+        run: npm publish ./beatapi-n8n-nodes-midjourney-1.0.2.tgz --access public --provenance --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
