@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://beatapi.io/midjourney-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney">
+  <a href="https://beatapi.io/midjourney-api?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney">
     <img src="https://cdn.beatapi.io/blog/midjourney-api-pricing/cover-1200x630.webp" alt="Midjourney API for n8n by BeatAPI" width="100%" />
   </a>
 </p>
 
-[**Try Midjourney V9**](https://beatapi.io/midjourney-api?variant=mj-v9&utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [Prompt gallery](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [API docs](https://beatapi.io/docs/api-reference/image-api/mj-v9?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney)
+[**Try Midjourney V9**](https://beatapi.io/midjourney-api?variant=mj-v9&utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [Prompt gallery](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [API docs](https://beatapi.io/docs/api-reference/image-api/mj-v9?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney)
 
 [YouTube · V9 演示](https://www.youtube.com/watch?v=4RQqiC8I4Ng) · [Spotify · EP11](https://open.spotify.com/episode/2V1xLy5Jz8kV6KP7djeA9J)\
 [日本語](https://www.youtube.com/watch?v=pgZFgEG4P0w) · [한국어](https://www.youtube.com/watch?v=CP7FsIsz2vA) · [Русский](https://www.youtube.com/watch?v=k_BJpT3mQMA)
@@ -15,11 +15,11 @@
 [![CI](https://github.com/BeatAPI/n8n-nodes-midjourney/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/n8n-nodes-midjourney/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**[Midjourney API Overview](https://beatapi.io/midjourney-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/midjourney-v9-api-pricing-thinking-mode-and-4k-guide) · [GitHub Gallery (107 V9 Cases)](https://github.com/BeatAPI/awesome-midjourney-v9-prompts) · [SDK & Starter Kit](https://github.com/BeatAPI/midjourney-api) · [MCP Server](https://github.com/BeatAPI/midjourney-mcp) · [ComfyUI Nodes](https://github.com/BeatAPI/midjourney-comfyui)**
+**[Midjourney API Overview](https://beatapi.io/midjourney-api?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/midjourney-v9-api-pricing-thinking-mode-and-4k-guide) · [GitHub Gallery (107 V9 Cases)](https://github.com/BeatAPI/awesome-midjourney-v9-prompts) · [SDK & Starter Kit](https://github.com/BeatAPI/midjourney-api) · [MCP Server](https://github.com/BeatAPI/midjourney-mcp) · [ComfyUI Nodes](https://github.com/BeatAPI/midjourney-comfyui)**
 
 Automate **Midjourney V9 API (`mj-v9`)** and **Midjourney V8.2 API (`mj-v8.2`)** inside n8n — without Discord bots, cookies, or monthly subscriptions.
 
-- **107 Verified Midjourney V9 Prompts & Outputs:** Browse live prompt recipes at [beatapi.io/midjourney-v9-prompts](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) or inspect the open GitHub catalog at [BeatAPI/awesome-midjourney-v9-prompts](https://github.com/BeatAPI/awesome-midjourney-v9-prompts).
+- **107 Verified Midjourney V9 Prompts & Outputs:** Browse live prompt recipes at [beatapi.io/midjourney-v9-prompts](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) or inspect the open GitHub catalog at [BeatAPI/awesome-midjourney-v9-prompts](https://github.com/BeatAPI/awesome-midjourney-v9-prompts).
 
 V9 generation on BeatAPI costs **$0.085 per call for four Standard or HD images** or **$0.10 for one 4K image**. For thinking mode, append `--thinking` to `prompt` at Standard or HD only. Omit it for 4K.
 
@@ -39,7 +39,7 @@ Or install via npm in your custom nodes directory:
 npm install n8n-nodes-midjourney
 ```
 
-Create a **BeatAPI API** credential with your key from [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney).
+Create a **BeatAPI API** credential with your key from [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney).
 
 ## Import Ready Workflows (Works on n8n Cloud too)
 
@@ -58,4 +58,4 @@ The node passes prompt flags through. Omit `--q` on V9. For V9 Standard or HD, s
 - `quality: "4k"` — **$0.10/call** (1 single image ~6K long side; `generate` only)
 - No Discord bot/cookies; failed or moderated tasks are **100% automatically refunded**.
 
-[Model Overview](https://beatapi.io/midjourney-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [V9 Prompt Gallery](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [Official API Reference](https://beatapi.io/docs/api-reference/image-api/mj-v9?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/midjourney-v9-api-pricing-thinking-mode-and-4k-guide) · [GitHub Gallery (107 V9 Cases)](https://github.com/BeatAPI/awesome-midjourney-v9-prompts) · [Pricing Guide](https://beatapi.io/blog/midjourney-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney) · [API Keys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-midjourney)
+[Model Overview](https://beatapi.io/midjourney-api?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [V9 Prompt Gallery](https://beatapi.io/midjourney-v9-prompts?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [Official API Reference](https://beatapi.io/docs/api-reference/image-api/mj-v9?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/midjourney-v9-api-pricing-thinking-mode-and-4k-guide) · [GitHub Gallery (107 V9 Cases)](https://github.com/BeatAPI/awesome-midjourney-v9-prompts) · [Pricing Guide](https://beatapi.io/blog/midjourney-api-pricing?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney) · [API Keys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=n8n-nodes-midjourney)
